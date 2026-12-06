@@ -182,26 +182,88 @@ function sesCal(tur){
     }catch(e){}
 }
 const HAYVAN_3D = {
-    '🦊': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gFox" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffb703"/><stop offset="55%" stop-color="#fb8500"/><stop offset="100%" stop-color="#9b2226"/></radialGradient><radialGradient id="gW" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#d8e2dc"/></radialGradient></defs><path d="M18 14 L46 42 L16 58 Z" fill="#d62828"/><path d="M102 14 L74 42 L104 58 Z" fill="#d62828"/><ellipse cx="60" cy="66" rx="44" ry="38" fill="url(#gFox)"/><path d="M16 66 Q36 98 60 104 Q48 72 16 66 Z" fill="url(#gW)"/><path d="M104 66 Q84 98 60 104 Q72 72 104 66 Z" fill="url(#gW)"/><ellipse cx="43" cy="58" rx="7" ry="9" fill="#1d1e2c"/><ellipse cx="77" cy="58" rx="7" ry="9" fill="#1d1e2c"/><circle cx="41" cy="55" r="2.8" fill="#fff"/><circle cx="75" cy="55" r="2.8" fill="#fff"/><ellipse cx="60" cy="84" rx="9" ry="6" fill="#1d1e2c"/></svg>`,
-    '🐼': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gPan" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#edf2f4"/><stop offset="100%" stop-color="#adb5bd"/></radialGradient></defs><circle cx="26" cy="28" r="18" fill="#11111b"/><circle cx="94" cy="28" r="18" fill="#11111b"/><ellipse cx="60" cy="66" rx="45" ry="40" fill="url(#gPan)"/><ellipse cx="41" cy="60" rx="13" ry="16" transform="rotate(-18 41 60)" fill="#11111b"/><ellipse cx="79" cy="60" rx="13" ry="16" transform="rotate(18 79 60)" fill="#11111b"/><circle cx="43" cy="58" r="5.5" fill="#fff"/><circle cx="77" cy="58" r="5.5" fill="#fff"/><circle cx="43" cy="58" r="3" fill="#111"/><circle cx="77" cy="58" r="3" fill="#111"/><ellipse cx="60" cy="79" rx="10" ry="6.5" fill="#11111b"/></svg>`,
-    '🦁': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gMane" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/></radialGradient><radialGradient id="gLion" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="url(#gMane)"/><ellipse cx="60" cy="64" rx="35" ry="33" fill="url(#gLion)"/><ellipse cx="60" cy="77" rx="18" ry="14" fill="#fef3c7"/><circle cx="46" cy="57" r="5.5" fill="#1d1e2c"/><circle cx="74" cy="57" r="5.5" fill="#1d1e2c"/><polygon points="52,70 68,70 60,79" fill="#451a03"/></svg>`,
-    '🦄': `<svg viewBox="0 0 120 120" width="100%" height="100%"><polygon points="60,4 50,42 70,42" fill="#f59e0b"/><ellipse cx="60" cy="68" rx="40" ry="37" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="3"/><path d="M26 45 Q60 22 94 45" stroke="#ec4899" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="83" rx="22" ry="14" fill="#fbcfe8"/><circle cx="44" cy="65" r="6" fill="#4c1d95"/><circle cx="76" cy="65" r="6" fill="#4c1d95"/></svg>`,
-    '🐸': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gFrg" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#065f46"/></radialGradient></defs><circle cx="36" cy="34" r="18" fill="url(#gFrg)"/><circle cx="84" cy="34" r="18" fill="url(#gFrg)"/><circle cx="36" cy="34" r="11" fill="#fff"/><circle cx="84" cy="34" r="11" fill="#fff"/><circle cx="36" cy="34" r="6" fill="#111"/><circle cx="84" cy="34" r="6" fill="#111"/><ellipse cx="60" cy="70" rx="46" ry="34" fill="url(#gFrg)"/><path d="M36 74 Q60 95 84 74" stroke="#064e3b" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`,
-    '🐨': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gKoa" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#475569"/></radialGradient></defs><circle cx="22" cy="42" r="21" fill="url(#gKoa)"/><circle cx="98" cy="42" r="21" fill="url(#gKoa)"/><circle cx="22" cy="42" r="12" fill="#f8fafc"/><circle cx="98" cy="42" r="12" fill="#f8fafc"/><ellipse cx="60" cy="66" rx="41" ry="38" fill="url(#gKoa)"/><circle cx="44" cy="60" r="5.5" fill="#0f172a"/><circle cx="76" cy="60" r="5.5" fill="#0f172a"/><ellipse cx="60" cy="73" rx="11" ry="15" fill="#1e293b"/></svg>`
+    '🦊': '<svg viewBox="0 0 120 120" width="100%" height="100%"><path d="M18 14 L46 42 L16 58 Z" fill="#d62828"/><path d="M102 14 L74 42 L104 58 Z" fill="#d62828"/><ellipse cx="60" cy="66" rx="44" ry="38" fill="#fb8500"/><path d="M16 66 Q36 98 60 104 Q48 72 16 66 Z" fill="#fff"/><path d="M104 66 Q84 98 60 104 Q72 72 104 66 Z" fill="#fff"/><circle cx="43" cy="58" r="7" fill="#1d1e2c"/><circle cx="77" cy="58" r="7" fill="#1d1e2c"/><ellipse cx="60" cy="84" rx="9" ry="6" fill="#1d1e2c"/></svg>',
+    '🐼': '<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="26" cy="28" r="18" fill="#111"/><circle cx="94" cy="28" r="18" fill="#111"/><ellipse cx="60" cy="66" rx="45" ry="40" fill="#f8f9fa"/><ellipse cx="41" cy="60" rx="13" ry="16" fill="#111"/><ellipse cx="79" cy="60" rx="13" ry="16" fill="#111"/><circle cx="43" cy="58" r="5" fill="#fff"/><circle cx="77" cy="58" r="5" fill="#fff"/><ellipse cx="60" cy="79" rx="10" ry="6" fill="#111"/></svg>',
+    '🦁': '<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="60" cy="60" r="52" fill="#92400e"/><ellipse cx="60" cy="64" rx="35" ry="33" fill="#fbbf24"/><ellipse cx="60" cy="77" rx="18" ry="14" fill="#fef3c7"/><circle cx="46" cy="57" r="5.5" fill="#1d1e2c"/><circle cx="74" cy="57" r="5.5" fill="#1d1e2c"/><polygon points="52,70 68,70 60,79" fill="#451a03"/></svg>',
+    '🦄': '<svg viewBox="0 0 120 120" width="100%" height="100%"><polygon points="60,4 50,42 70,42" fill="#f59e0b"/><ellipse cx="60" cy="68" rx="40" ry="37" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="3"/><path d="M26 45 Q60 22 94 45" stroke="#ec4899" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="83" rx="22" ry="14" fill="#fbcfe8"/><circle cx="44" cy="65" r="6" fill="#4c1d95"/><circle cx="76" cy="65" r="6" fill="#4c1d95"/></svg>',
+    '🐸': '<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="36" cy="34" r="18" fill="#10b981"/><circle cx="84" cy="34" r="18" fill="#10b981"/><circle cx="36" cy="34" r="11" fill="#fff"/><circle cx="84" cy="34" r="11" fill="#fff"/><circle cx="36" cy="34" r="6" fill="#111"/><circle cx="84" cy="34" r="6" fill="#111"/><ellipse cx="60" cy="70" rx="46" ry="34" fill="#10b981"/><path d="M36 74 Q60 95 84 74" stroke="#064e3b" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>',
+    '🐨': '<svg viewBox="0 0 120 120" width="100%" height="100%"><circle cx="22" cy="42" r="21" fill="#64748b"/><circle cx="98" cy="42" r="21" fill="#64748b"/><circle cx="22" cy="42" r="12" fill="#f8fafc"/><circle cx="98" cy="42" r="12" fill="#f8fafc"/><ellipse cx="60" cy="66" rx="41" ry="38" fill="#94a3b8"/><circle cx="44" cy="60" r="5.5" fill="#0f172a"/><circle cx="76" cy="60" r="5.5" fill="#0f172a"/><ellipse cx="60" cy="73" rx="11" ry="15" fill="#1e293b"/></svg>'
 };
-const KUPA_3D = `<svg viewBox="0 0 120 120" width="60" height="60"><path d="M28 22 H92 V54 C92 80 28 80 28 54 Z" fill="#eab308"/><path d="M28 28 H12 C12 48 28 52 28 52" fill="none" stroke="#eab308" stroke-width="7" stroke-linecap="round"/><path d="M92 28 H108 C108 48 92 52 92 52" fill="none" stroke="#eab308" stroke-width="7" stroke-linecap="round"/><rect x="52" y="72" width="16" height="22" fill="#eab308"/><rect x="34" y="92" width="52" height="14" rx="6" fill="#854d0e"/></svg>`;
+const KUPA_3D = '<svg viewBox="0 0 120 120" width="60" height="60"><path d="M28 22 H92 V54 C92 80 28 80 28 54 Z" fill="#eab308"/><path d="M28 28 H12 C12 48 28 52 28 52" fill="none" stroke="#eab308" stroke-width="7" stroke-linecap="round"/><path d="M92 28 H108 C108 48 92 52 92 52" fill="none" stroke="#eab308" stroke-width="7" stroke-linecap="round"/><rect x="52" y="72" width="16" height="22" fill="#eab308"/><rect x="34" y="92" width="52" height="14" rx="6" fill="#854d0e"/></svg>';
 let oda="",odaAdi="",isim="",otoKod="",kurucu=false,seyirci=false,sonNo=0,kSure=30,sInt=null,bilinen=[],sonGorulenId=0,aktifEkran='e1',oncekiEkran='e4',balonZaman=null,secilenHayvan='🦊',takipBasladi=false,hak50=true,hak2x=true,aktif2x=false,aktifDogruCevap="",yanlisListesi=[],sonTepkiId=0;
-function emojiUcur(em){const el=document.createElement('div');el.className='ucan-emoji';el.innerText=em;el.style.right=(16+Math.random()*55)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
-function tepkiYolla(em){emojiUcur(em);fetch('/tepki_gonder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,emoji:em})})}
-function jokerSifirla(){hak50=true;hak2x=true;aktif2x=false;yanlisListesi=[];const b1=document.getElementById('joker50'),b2=document.getElementById('joker2x'),kr=document.getElementById('komboRozet');if(b1)b1.disabled=false;if(b2){b2.disabled=false;b2.classList.remove('joker-aktif');b2.innerText="🔥 2x Puan"}if(kr)kr.classList.add('gizli')}
-function joker50Kullan(){if(!hak50)return;hak50=false;sesCal('joker');document.getElementById('joker50').disabled=true;const bs=Array.from(document.querySelectorAll('#siklar button'));bs.filter(b=>b.innerText!==aktifDogruCevap).slice(0,2).forEach(b=>{b.style.opacity='0.2';b.disabled=true});fetch('/joker_log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,joker:'%50 Şık Eleme'})})}
-function joker2xKullan(){if(!hak2x)return;hak2x=false;aktif2x=true;sesCal('joker');const b=document.getElementById('joker2x');b.disabled=true;b.classList.add('joker-aktif');b.innerText="🔥 2x AKTİF!";fetch('/joker_log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,joker:'2x Çift Puan'})})}
-function hayvanKutusuDoldur(elId,v){secilenHayvan=v;document.getElementById(elId).innerHTML=Object.keys(HAYVAN_3D).map(k=>`<div class="hayvan ${k===v?'secili':''}" onclick="hayvanSec(this,'${k}')">${HAYVAN_3D[k]}</div>`).join('')}
-function hayvanSec(el,k){el.parentElement.querySelectorAll('.hayvan').forEach(x=>x.classList.remove('secili'));el.classList.add('secili');secilenHayvan=k}
-function hayvanliIsimHtml(t){const p=t.split(' '),h=p[0],ad=p.slice(1).join(' ');return HAYVAN_3D[h]?`<span style="display:inline-block;width:24px;height:24px;vertical-align:middle">${HAYVAN_3D[h]}</span> ${ad}`:t}
-function konfetiPatlat(){const r=['#ff0055','#ffcc00','#00e676','#00b0ff','#7c4dff','#ff6d00','#fff'],g=window.innerWidth,y=window.innerHeight;for(let i=0;i<150;i++){const p=document.createElement('div');p.className='konfeti-parca';p.style.backgroundColor=r[Math.floor(Math.random()*r.length)];p.style.left=(g/2)+'px';p.style.top=(y/2)+'px';p.style.transition='transform 1.8s cubic-bezier(.1,.8,.3,1),opacity 1.8s ease-out';document.body.appendChild(p);const yn=i%2===0?1:-1,m=Math.min(130,g*.28),hx=yn*(m+Math.random()*(g*.45)),hy=(Math.random()-.5)*y*.9;requestAnimationFrame(()=>{requestAnimationFrame(()=>{p.style.transform=`translate(${hx}px,${hy}px) rotate(${Math.random()*720}deg)`;p.style.opacity='0'})});setTimeout(()=>p.remove(),1900)}}
-function yanlisTitret(){if(navigator.vibrate)navigator.vibrate([500,150,500]);const k=document.getElementById('anaKutu');k.classList.remove('titreme');void k.offsetWidth;k.classList.add('titreme');setTimeout(()=>k.classList.remove('titreme'),600)}
-function ac(id){aktifEkran=id;['e1','e2','e3','e4','e5','e6','eLog'].forEach(x=>document.getElementById(x).classList.add('gizli'));document.getElementById(id).classList.remove('gizli');if(id==='e2'){hayvanKutusuDoldur('kurHayvanlar','🦊');otoKod=Math.floor(100000+Math.random()*900000).toString();document.getElementById('kodGoster').innerText=otoKod}else if(id==='e3'){hayvanKutusuDoldur('girHayvanlar','🐼')}}
+function emojiUcur(em){
+    const el=document.createElement('div');
+    el.className='ucan-emoji'; el.innerText=em;
+    el.style.right=(16+Math.random()*55)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2200);
+}
+function tepkiYolla(em){
+    emojiUcur(em);
+    fetch('/tepki_gonder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,emoji:em})});
+}
+function jokerSifirla(){
+    hak50=true; hak2x=true; aktif2x=false; yanlisListesi=[];
+    const b1=document.getElementById('joker50'), b2=document.getElementById('joker2x'), kr=document.getElementById('komboRozet');
+    if(b1) b1.disabled=false;
+    if(b2){ b2.disabled=false; b2.classList.remove('joker-aktif'); b2.innerText="🔥 2x Puan"; }
+    if(kr) kr.classList.add('gizli');
+}
+function joker50Kullan(){
+    if(!hak50) return;
+    hak50=false; sesCal('joker'); document.getElementById('joker50').disabled=true;
+    const bs=Array.from(document.querySelectorAll('#siklar button'));
+    bs.filter(b=>b.innerText!==aktifDogruCevap).slice(0,2).forEach(b=>{b.style.opacity='0.2';b.disabled=true});
+    fetch('/joker_log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,joker:'%50 Şık Eleme'})});
+}
+function joker2xKullan(){
+    if(!hak2x) return;
+    hak2x=false; aktif2x=true; sesCal('joker');
+    const b=document.getElementById('joker2x'); b.disabled=true; b.classList.add('joker-aktif'); b.innerText="🔥 2x AKTİF!";
+    fetch('/joker_log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,joker:'2x Çift Puan'})});
+}
+function hayvanKutusuDoldur(elId,v){
+    secilenHayvan=v;
+    document.getElementById(elId).innerHTML=Object.keys(HAYVAN_3D).map(k=>`<div class="hayvan ${k===v?'secili':''}" onclick="hayvanSec(this,'${k}')">${HAYVAN_3D[k]}</div>`).join('');
+}
+function hayvanSec(el,k){
+    el.parentElement.querySelectorAll('.hayvan').forEach(x=>x.classList.remove('secili'));
+    el.classList.add('secili'); secilenHayvan=k;
+}
+function hayvanliIsimHtml(t){
+    const p=t.split(' '), h=p[0], ad=p.slice(1).join(' ');
+    return HAYVAN_3D[h]?`<span style="display:inline-block;width:24px;height:24px;vertical-align:middle">${HAYVAN_3D[h]}</span> ${ad}`:t;
+}
+function ac(id){
+    aktifEkran=id;
+    ['e1','e2','e3','e4','e5','e6','eLog'].forEach(x=>document.getElementById(x).classList.add('gizli'));
+    document.getElementById(id).classList.remove('gizli');
+    if(id==='e2'){
+        hayvanKutusuDoldur('kurHayvanlar','🦊');
+        otoKod=Math.floor(100000+Math.random()*900000).toString();
+        document.getElementById('kodGoster').innerText=otoKod;
+    }else if(id==='e3'){
+        hayvanKutusuDoldur('girHayvanlar','🐼');
+    }
+}
+function konfetiPatlat(){
+    const r=['#ff0055','#ffcc00','#00e676','#00b0ff','#7c4dff','#ff6d00','#fff'], g=window.innerWidth, y=window.innerHeight;
+    for(let i=0;i<120;i++){
+        const p=document.createElement('div'); p.className='konfeti-parca';
+        p.style.backgroundColor=r[Math.floor(Math.random()*r.length)];
+        p.style.left=(g/2)+'px'; p.style.top=(y/2)+'px';
+        p.style.transition='transform 1.8s cubic-bezier(.1,.8,.3,1),opacity 1.8s ease-out';
+        document.body.appendChild(p);
+        const yn=i%2===0?1:-1, m=Math.min(130,g*.28), hx=yn*(m+Math.random()*(g*.45)), hy=(Math.random()-.5)*y*.9;
+        requestAnimationFrame(()=>{requestAnimationFrame(()=>{p.style.transform=`translate(${hx}px,${hy}px) rotate(${Math.random()*720}deg)`;p.style.opacity='0'})});
+        setTimeout(()=>p.remove(),1900);
+    }
+}
+function yanlisTitret(){
+    if(navigator.vibrate) navigator.vibrate([500,150,500]);
+    const k=document.getElementById('anaKutu'); k.classList.remove('titreme'); void k.offsetWidth; k.classList.add('titreme');
+    setTimeout(()=>k.classList.remove('titreme'),600);
+}
 function logPanelAc(){if(aktifEkran!=='eLog')oncekiEkran=aktifEkran;document.getElementById('yeniNokta').classList.add('gizli');document.getElementById('canliBalon').classList.add('gizli');document.getElementById('btnLogAc').classList.add('gizli');ac('eLog');const a=document.getElementById('logAkis');a.scrollTop=a.scrollHeight}
 function logPanelKapat(){document.getElementById('btnLogAc').classList.remove('gizli');ac(oncekiEkran)}
 function ciz(l){document.getElementById('oListe').innerHTML=l.map(x=>`<div class="rozet">${hayvanliIsimHtml(x)}</div>`).join('')}
