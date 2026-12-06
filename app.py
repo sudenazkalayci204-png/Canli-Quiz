@@ -1,4 +1,4 @@
-import os, json, time, re
+import os, json, time, re, html
 from datetime import datetime
 from flask import Flask, send_from_directory, request, jsonify
 from google import genai
@@ -19,13 +19,26 @@ client = genai.Client(api_key=GEMINI_API_KEY)
 
 KLASOR = os.path.dirname(os.path.abspath(__file__))
 app = Flask(__name__)
+app.config['MAX_CONTENT_LENGTH'] = 10 * 1024 * 1024
 odalar = {}
+ip_zaman = {}
 
 hazir_sorular = [
     {"metin": "Türkiye'nin başkenti neresidir?", "secenekler": ["İstanbul", "Ankara", "İzmir", "Bursa"], "dogru": "Ankara"},
     {"metin": "Güneş sistemindeki en büyük gezegen hangisidir?", "secenekler": ["Mars", "Venüs", "Jüpiter", "Satürn"], "dogru": "Jüpiter"},
     {"metin": "İstiklal Marşı'nın şairi kimdir?", "secenekler": ["Namık Kemal", "Mehmet Akif Ersoy", "Ziya Gökalp", "Yahya Kemal"], "dogru": "Mehmet Akif Ersoy"}
 ]
+
+def guvenli_metin(metin, maks=60):
+    return html.escape(str(metin).strip())[:maks]
+
+def spam_var_mi(bekleme=3):
+    ip = request.headers.get('X-Forwarded-For', request.remote_addr) or 'bilinmiyor'
+    simdi = time.time()
+    if simdi - ip_zaman.get(ip, 0) < bekleme:
+        return True
+    ip_zaman[ip] = simdi
+    return False
 
 def eski_odalari_temizle():
     simdi = time.time()
@@ -51,9 +64,15 @@ def aktif_modeller():
     except Exception:
         return ['gemini-2.5-flash', 'gemini-2.0-flash']
 
+@app.errorhandler(413)
+def dosya_cok_buyuk(e):
+    return jsonify({'basari': False, 'mesaj': '⚠️ Dosya boyutu en fazla 10 MB olabilir!'}), 413
+
 @app.after_request
-def onbellek_kapat(yanit):
+def guvenlik_basliklari(yanit):
     yanit.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+    yanit.headers["X-Content-Type-Options"] = "nosniff"
+    yanit.headers["X-Frame-Options"] = "SAMEORIGIN"
     return yanit
 
 @app.route('/')
@@ -61,29 +80,40 @@ def ana_sayfa():
     return send_from_directory(os.path.join(KLASOR, 'templates'), 'index.html')
 @app.route('/oda_kur', methods=['POST'])
 def oda_kur():
+    if spam_var_mi(2):
+        return jsonify({'basari': False, 'mesaj': 'Çok hızlı işlem yaptınız, 2 saniye bekleyin!'})
     eski_odalari_temizle()
     v = request.json
-    kod = "".join(str(v['oda_kodu']).split())
-    tam_isim = f"{v.get('hayvan', '🦊')} {v['isim'].strip()}"
+    kod = "".join(str(v['oda_kodu']).split())[:10]
+    hayvan = guvenli_metin(v.get('hayvan', '🦊'), 5)
+    isim_temiz = guvenli_metin(v.get('isim', 'Oyuncu'), 25)
+    oda_adi_temiz = guvenli_metin(v.get('oda_adi', 'Quiz Odası'), 30)
+    tam_isim = f"{hayvan} {isim_temiz}"
     odalar[kod] = {
-        'oda_adi': v['oda_adi'], 'kurucu': tam_isim, 'puanlar': {tam_isim: 0}, 'seriler': {tam_isim: 0},
+        'oda_adi': oda_adi_temiz, 'kurucu': tam_isim, 'puanlar': {tam_isim: 0}, 'seriler': {tam_isim: 0},
         'son_gorulme': {tam_isim: time.time()},
         'istatistik': {tam_isim: {'max_seri': 0, 'hiz_toplam': 0, 'dogru': 0, 'yanlis': 0}},
         'sorular': list(hazir_sorular), 'aktif_soru': 0, 'durum': 'bekleme',
         'cevaplayanlar': [], 'soru_baslangic': 0, 'loglar': [], 'tepkiler': [],
         'olusturma_zamani': time.time()
     }
-    log_ekle(kod, f"🚀 '{v['oda_adi']}' odası {tam_isim} tarafından kuruldu.")
+    log_ekle(kod, f"🚀 '{oda_adi_temiz}' odası {tam_isim} tarafından kuruldu.")
     return jsonify({'basari': True, 'tam_isim': tam_isim})
 
 @app.route('/odaya_katil', methods=['POST'])
 def odaya_katil():
+    if spam_var_mi(1):
+        return jsonify({'basari': False, 'mesaj': 'Lütfen bir saniye bekleyin!'})
     eski_odalari_temizle()
     v = request.json
-    kod = "".join(str(v['oda_kodu']).split())
-    temel_isim = f"{v.get('hayvan', '🐼')} {v['isim'].strip()}"
+    kod = "".join(str(v['oda_kodu']).split())[:10]
+    hayvan = guvenli_metin(v.get('hayvan', '🐼'), 5)
+    isim_temiz = guvenli_metin(v.get('isim', 'Oyuncu'), 25)
+    temel_isim = f"{hayvan} {isim_temiz}"
     if kod in odalar:
         o = odalar[kod]
+        if len(o['puanlar']) >= 30 and o['durum'] == 'bekleme':
+            return jsonify({'basari': False, 'mesaj': 'Bu oda maksimum kapasiteye (30 oyuncu) ulaştı!'})
         tam_isim = temel_isim
         sayac = 2
         while tam_isim in o['puanlar']:
@@ -104,10 +134,12 @@ def odaya_katil():
 
 @app.route('/mesaj_gonder', methods=['POST'])
 def mesaj_gonder():
+    if spam_var_mi(1):
+        return jsonify({'basari': False})
     v = request.json
-    kod = "".join(str(v.get('oda_kodu', '')).split())
-    isim = str(v.get('isim', '')).strip()
-    metin = str(v.get('metin', '')).strip()
+    kod = "".join(str(v.get('oda_kodu', '')).split())[:10]
+    isim = guvenli_metin(v.get('isim', ''), 35)
+    metin = guvenli_metin(v.get('metin', ''), 140)
     if kod in odalar and metin:
         log_ekle(kod, f"💬 {isim}: {metin}", gonderen=isim)
         return jsonify({'basari': True})
@@ -116,18 +148,20 @@ def mesaj_gonder():
 @app.route('/tepki_gonder', methods=['POST'])
 def tepki_gonder():
     v = request.json
-    kod = "".join(str(v.get('oda_kodu', '')).split())
+    kod = "".join(str(v.get('oda_kodu', '')).split())[:10]
+    izinli = ['😂', '😱', '🔥', '👏']
+    em = v.get('emoji', '🔥') if v.get('emoji') in izinli else '🔥'
     if kod in odalar:
         yeni_id = len(odalar[kod]['tepkiler']) + 1
-        odalar[kod]['tepkiler'].append({'id': yeni_id, 'emoji': v.get('emoji', '🔥')})
+        odalar[kod]['tepkiler'].append({'id': yeni_id, 'emoji': em})
     return jsonify({'basari': True})
 
 @app.route('/joker_log', methods=['POST'])
 def joker_log():
     v = request.json
-    kod = "".join(str(v.get('oda_kodu', '')).split())
+    kod = "".join(str(v.get('oda_kodu', '')).split())[:10]
     if kod in odalar:
-        log_ekle(kod, f"🃏 {v.get('isim')} '{v.get('joker')}' jokerini kullandı!")
+        log_ekle(kod, f"🃏 {guvenli_metin(v.get('isim'), 35)} '{guvenli_metin(v.get('joker'), 25)}' jokerini kullandı!")
     return jsonify({'basari': True})
 
 def unvanlari_hesapla(o):
@@ -148,7 +182,7 @@ def unvanlari_hesapla(o):
 
 @app.route('/oda_durum/<kod>')
 def oda_durum(kod):
-    kod = "".join(str(kod).split())
+    kod = "".join(str(kod).split())[:10]
     if kod not in odalar:
         return jsonify({'basari': False})
     o = odalar[kod]
@@ -184,19 +218,22 @@ def oda_durum(kod):
         'toplam': len(o['sorular']), 'kalan': kalan, 'siralama': sirali,
         'soru_listesi': o['sorular'] if kim == o['kurucu'] else [],
         'unvanlar': unvanlari_hesapla(o) if o['durum'] == 'bitti' else [],
-        'loglar': o['loglar'], 'tepkiler': o['tepkiler'][-10:]
+        'loglar': o['loglar'][-80:], 'tepkiler': o['tepkiler'][-10:]
     })
 @app.route('/dosyadan_soru_uret', methods=['POST'])
 def dosyadan_soru_uret():
-    kod = "".join(request.form.get('oda_kodu', '').split())
+    if spam_var_mi(5):
+        return jsonify({'basari': False, 'mesaj': '⏳ Yapay zeka koruması: Lütfen 5 saniye bekleyin!'})
+    kod = "".join(request.form.get('oda_kodu', '').split())[:10]
     if kod not in odalar:
         return jsonify({'basari': False, 'mesaj': 'Oda süresi dolmuş, lütfen yeni oda kurun!'})
     dosya = request.files.get('dosya')
     if not dosya:
         return jsonify({'basari': False, 'mesaj': 'Dosya seçin!'})
-    log_ekle(kod, f"🤖 '{dosya.filename}' dosyası yapay zekaya gönderildi...")
+    log_ekle(kod, f"🤖 '{guvenli_metin(dosya.filename, 40)}' dosyası yapay zekaya gönderildi...")
     veri, mime = dosya.read(), dosya.mimetype or 'application/pdf'
-    istek = f'Bu belgedeki veya görseldeki bilgileri okuyup tam {request.form.get("sayi","5")} adet Türkçe çoktan seçmeli quiz sorusu hazırla. Şıkların başına A) B) koyma. SADECE JSON döndür: [{{"metin":"Soru?","secenekler":["Şık 1","Şık 2","Şık 3","Şık 4"],"dogru":"Doğru şıkkın tam metni"}}]'
+    sayi = min(max(int(request.form.get("sayi", "5")), 1), 15)
+    istek = f'Bu belgedeki veya görseldeki bilgileri okuyup tam {sayi} adet Türkçe çoktan seçmeli quiz sorusu hazırla. Şıkların başına A) B) koyma. SADECE JSON döndür: [{{"metin":"Soru?","secenekler":["Şık 1","Şık 2","Şık 3","Şık 4"],"dogru":"Doğru şıkkın tam metni"}}]'
     son_hata = "Model bulunamadı"
     for model_adi in aktif_modeller():
         try:
@@ -210,12 +247,14 @@ def dosyadan_soru_uret():
 
 @app.route('/konudan_soru_uret', methods=['POST'])
 def konudan_soru_uret():
+    if spam_var_mi(5):
+        return jsonify({'basari': False, 'mesaj': '⏳ Yapay zeka koruması: Lütfen 5 saniye bekleyin!'})
     v = request.json
-    kod = "".join(str(v.get('oda_kodu', '')).split())
+    kod = "".join(str(v.get('oda_kodu', '')).split())[:10]
     if kod not in odalar:
         return jsonify({'basari': False, 'mesaj': 'Oda süresi dolmuş, lütfen yeni oda kurun!'})
-    konu = str(v.get('konu', '')).strip()
-    sayi = str(v.get('sayi', '5'))
+    konu = guvenli_metin(v.get('konu', ''), 80)
+    sayi = min(max(int(v.get('sayi', '5')), 1), 15)
     if not konu:
         return jsonify({'basari': False, 'mesaj': 'Lütfen bir konu yazın!'})
     log_ekle(kod, f"🧠 '{konu}' konusu yapay zekaya gönderildi...")
@@ -234,7 +273,7 @@ def konudan_soru_uret():
 @app.route('/soru_sil', methods=['POST'])
 def soru_sil():
     v = request.json
-    kod = "".join(str(v.get('oda_kodu', '')).split())
+    kod = "".join(str(v.get('oda_kodu', '')).split())[:10]
     idx = int(v.get('index', -1))
     if kod in odalar and 0 <= idx < len(odalar[kod]['sorular']) and len(odalar[kod]['sorular']) > 1:
         silinen = odalar[kod]['sorular'].pop(idx)
@@ -244,7 +283,7 @@ def soru_sil():
 
 @app.route('/baslat', methods=['POST'])
 def baslat():
-    kod = "".join(str(request.json['oda_kodu']).split())
+    kod = "".join(str(request.json['oda_kodu']).split())[:10]
     o = odalar[kod]
     o['durum'] = 'oyun'
     o['aktif_soru'] = 0
@@ -256,7 +295,7 @@ def baslat():
 @app.route('/cevapla', methods=['POST'])
 def cevapla():
     v = request.json
-    kod = "".join(str(v['oda_kodu']).split())
+    kod = "".join(str(v['oda_kodu']).split())[:10]
     o = odalar[kod]
     oyuncu = " ".join(str(v['isim']).split())
     carpan = 2 if v.get('cift_puan') else 1
@@ -289,7 +328,7 @@ def cevapla():
 
 @app.route('/sonraki', methods=['POST'])
 def sonraki():
-    kod = "".join(str(request.json['oda_kodu']).split())
+    kod = "".join(str(request.json['oda_kodu']).split())[:10]
     o = odalar[kod]
     gecen = time.time() - o['soru_baslangic']
     if gecen < 30 and len(o['cevaplayanlar']) < len(o['puanlar']):
@@ -306,7 +345,7 @@ def sonraki():
 
 @app.route('/tekrar_oyna', methods=['POST'])
 def tekrar_oyna():
-    kod = "".join(str(request.json['oda_kodu']).split())
+    kod = "".join(str(request.json['oda_kodu']).split())[:10]
     if kod in odalar:
         o = odalar[kod]
         for k in o['puanlar']:
