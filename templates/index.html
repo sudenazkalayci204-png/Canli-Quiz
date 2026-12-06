@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canlı Quiz</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:sans-serif;min-height:100vh;display:flex;justify-content:center;align-items:center;color:#2d2b55;background:linear-gradient(-45deg,#e0c3fc,#8ec5fc,#fbc2eb,#a1c4fd);background-size:400% 400%;animation:g 10s ease infinite;padding:16px;overflow-x:hidden;position:relative}
+@keyframes g{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes salla{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+@keyframes sampiyonDon{0%{transform:scale(1) rotate(0deg) translateY(0)}25%{transform:scale(1.15) rotate(-12deg) translateY(-10px)}50%{transform:scale(1.2) rotate(360deg) translateY(-15px)}75%{transform:scale(1.15) rotate(372deg) translateY(-8px)}100%{transform:scale(1) rotate(360deg) translateY(0)}}
+@keyframes ucus{0%{transform:translateY(0) scale(.8);opacity:1}100%{transform:translateY(-380px) scale(1.4) rotate(18deg);opacity:0}}
+.ucan-emoji{position:fixed;right:24px;bottom:80px;font-size:38px;z-index:999;pointer-events:none;animation:ucus 2.2s ease-out forwards}
+.tepki-bar{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.tepki-btn{font-size:22px;padding:6px 12px;border-radius:50px;border:2px solid #e0c3fc;background:#fff;cursor:pointer;transition:.2s}
+.tepki-btn:active{transform:scale(1.3)}
+.kombo-alev{display:inline-block;background:linear-gradient(90deg,#ff6b6b,#ffa94d);color:#fff;padding:4px 12px;border-radius:50px;font-size:12px;font-weight:800;margin-bottom:6px;box-shadow:0 0 12px rgba(255,107,107,.7)}
+.titreme{animation:salla .45s ease;border:3px solid #ff4d4f!important;background:#fff0f0!important}
+.kutu{background:rgba(255,255,255,.92);backdrop-filter:blur(15px);border:2px solid #fff;box-shadow:0 12px 40px rgba(142,197,252,.45);padding:24px;border-radius:28px;width:100%;max-width:460px;text-align:center;position:relative;z-index:10}
+h1{font-size:22px;color:#5b469b;margin-bottom:8px}
+p{color:#6c689c;font-size:14px;margin-bottom:12px}
+label{display:block;text-align:left;font-size:13px;font-weight:700;color:#5b469b;margin:0 0 4px 12px}
+input,select{width:100%;padding:12px 15px;font-size:15px;border-radius:50px;border:2px solid #a1c4fd;background:#fff;color:#3a356e;font-weight:600;outline:none;text-align:center;margin-bottom:10px}
+.hayvan-sec{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.hayvan{width:54px;height:54px;padding:6px;border-radius:50%;background:#fff;border:2.5px solid #e0c3fc;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center}
+.hayvan.secili{border-color:#9b72cf;background:#f3e8ff;transform:scale(1.18);box-shadow:0 0 16px rgba(155,114,207,.7)}
+.sampiyon-sahne{background:linear-gradient(135deg,#fff9db,#ffe8cc);border:3px solid #ffd43b;border-radius:24px;padding:16px;margin-bottom:12px;box-shadow:0 0 24px rgba(255,212,59,.75)}
+.sampiyon-figur{display:inline-flex;align-items:center;justify-content:center;gap:4px;animation:sampiyonDon 2.4s ease-in-out infinite}
+.sampiyon-ad{font-size:18px;font-weight:900;color:#5b469b;margin-top:6px}
+.karne-kutu{margin-top:12px;background:#fff5f5;border:2px solid #ffa8a8;border-radius:20px;padding:12px;text-align:left}
+.karne-baslik{font-weight:800;color:#c92a2a;font-size:13px;margin-bottom:6px;text-align:center}
+.karne-madde{background:#fff;padding:8px 12px;border-radius:14px;margin-bottom:6px;font-size:12px;border-left:4px solid #ff6b6b}
+.joker-bar{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.joker-btn{flex:1;padding:9px;border-radius:50px;border:2px solid #ffd43b;background:linear-gradient(90deg,#fff9db,#ffe066);color:#7c4d00;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 0 12px rgba(255,212,59,.6);transition:.25s}
+.joker-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.joker-aktif{background:linear-gradient(90deg,#ff6b6b,#ffa94d)!important;color:#fff!important;border-color:#fff!important}
+.kod{background:rgba(224,195,252,.5);border:2px dashed #9b72cf;border-radius:50px;padding:10px;margin:6px 0 14px}
+.kod span{font-size:22px;font-weight:800;color:#5b469b;letter-spacing:3px;display:block}
+.onay{background:linear-gradient(90deg,#d4fc79,#96e6a1);color:#1e4620;padding:10px;border-radius:50px;font-weight:700;font-size:13px;margin-bottom:8px}
+.katilim{background:linear-gradient(90deg,#a1c4fd,#c2e9fb);color:#1d3557;padding:10px;border-radius:50px;font-weight:700;font-size:13px;margin-bottom:10px;border:2px solid #fff;box-shadow:0 0 18px rgba(161,196,253,.9)}
+.uyari{background:#ffe3e3;color:#c92a2a;border:2px solid #ffa8a8;padding:10px;border-radius:50px;font-weight:700;font-size:13px;margin-top:8px}
+.dosya{background:rgba(255,255,255,.75);border:2px dashed #8ec5fc;border-radius:22px;padding:12px;margin-bottom:10px}
+.btn{display:block;width:100%;padding:14px;margin:10px 0;font-size:16px;font-weight:700;border:none;border-radius:50px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#a18cd1,#8ec5fc,#fbc2eb,#a18cd1);background-size:300% 100%;box-shadow:0 0 18px rgba(161,140,209,.8),0 0 35px rgba(142,197,252,.7);transition:all .35s ease}
+.btn:hover{background-position:100% 0;transform:translateY(-4px);box-shadow:0 0 28px rgba(251,194,235,1),0 0 45px rgba(142,197,252,.95)}
+.btn:disabled{opacity:.6;transform:none;box-shadow:none}
+.geri{background:rgba(255,255,255,.85);border:2px solid #a18cd1;color:#5b469b;box-shadow:0 0 15px rgba(161,140,209,.45)}
+.etiket{display:inline-block;background:linear-gradient(90deg,#e0c3fc,#8ec5fc);padding:6px 16px;border-radius:50px;font-weight:700;font-size:13px;margin-bottom:8px}
+.lider-rozet{display:inline-block;background:linear-gradient(90deg,#fff3bf,#ffe066);color:#7c4d00;border:2px solid #fcc419;padding:5px 14px;border-radius:50px;font-weight:800;font-size:12px;margin-bottom:8px}
+.liste{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0 12px}
+.rozet{background:#fff;border:1.5px solid #a1c4fd;padding:5px 12px;border-radius:50px;font-size:13px;font-weight:700;color:#5b469b;display:inline-flex;align-items:center;gap:6px}
+.sayac{background:linear-gradient(90deg,#ff9a9e,#fecfef);color:#5b469b;font-weight:900;font-size:22px;padding:8px 22px;border-radius:50px;display:inline-block;margin:6px 0;border:2px solid #fff;box-shadow:0 0 18px rgba(255,154,158,.7)}
+.bar-d{width:100%;height:12px;background:#e0c3fc;border-radius:50px;overflow:hidden;margin-bottom:10px}
+.bar-i{height:100%;width:100%;background:linear-gradient(90deg,#6ea8fe,#ff758c);transition:width 1s linear}
+.satir{background:#fff;padding:10px 16px;border-radius:50px;margin:6px 0;display:flex;justify-content:space-between;align-items:center;font-weight:700;border:1.5px solid #e0c3fc}
+.zoom-log-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;margin-bottom:12px;border-radius:50px;border:2px solid #fff;background:linear-gradient(90deg,#a18cd1,#8ec5fc);color:#fff;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 0 16px rgba(161,140,209,.8)}
+.bildirim-nokta{width:10px;height:10px;background:#ff4d4f;border-radius:50%;display:inline-block}
+.log-ust-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.log-geri-btn{padding:8px 16px;border-radius:50px;border:2px solid #a18cd1;background:#fff;color:#5b469b;font-weight:800;font-size:13px;cursor:pointer}
+.log-akis{height:240px;overflow-y:auto;line-height:1.5;background:linear-gradient(135deg,rgba(224,195,252,.4),rgba(142,197,252,.4));border-radius:20px;padding:12px;margin-bottom:10px;text-align:left;border:2px solid #fff}
+.log-satir{background:rgba(255,255,255,.85);padding:7px 12px;border-radius:14px;margin-bottom:6px;font-size:13px;font-weight:600;color:#3a356e}
+.log-yaz{display:flex;gap:6px}
+.log-yaz input{margin:0;padding:11px 15px;font-size:14px;text-align:left}
+.log-yaz button{padding:11px 18px;border-radius:50px;border:none;background:linear-gradient(90deg,#a18cd1,#8ec5fc);color:#fff;font-weight:700;cursor:pointer}
+.canli-balon{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#a18cd1,#8ec5fc);color:#fff;padding:12px 22px;border-radius:50px;font-weight:700;font-size:14px;border:2px solid #fff;box-shadow:0 8px 25px rgba(91,70,155,.4);z-index:999;max-width:90%;text-align:center;cursor:pointer}
+.konfeti-parca{position:fixed;width:15px;height:15px;border-radius:4px;z-index:5;pointer-events:none}
+.gizli{display:none!important}
+</style>
+</head>
+<body>
+<div id="canliBalon" class="canli-balon gizli" onclick="logPanelAc()"></div>
+<div class="kutu" id="anaKutu">
+    <button type="button" id="btnLogAc" class="zoom-log-btn gizli" onclick="logPanelAc()">💬 Canlı Log Akışı <span id="yeniNokta" class="bildirim-nokta gizli"></span></button>
+    <div id="e1">
+        <h1>✨ Canlı Quiz Odamıza Hoş Geldiniz ✨</h1>
+        <p>Hayvan maskotunu seç ve yarışmaya başla!</p>
+        <button type="button" class="btn" onclick="ac('e2')">🚀 Oda Kur</button>
+        <button type="button" class="btn" onclick="ac('e3')">🔑 Odaya Gir</button>
+    </div>
+    <div id="e2" class="gizli">
+        <h1>🚀 Yeni Oda Kur</h1>
+        <label>Hayvanını Seç</label>
+        <div class="hayvan-sec" id="kurHayvanlar"></div>
+        <label>İsim Soyisim</label><input id="k1" placeholder="Örn: Sude Yılmaz">
+        <label>Odanın adını ne yapmak istersin?</label><input id="k2" placeholder="Örn: Büyük Final">
+        <div class="kod">🔒 Otomatik Oda Kodun<span id="kodGoster">------</span></div>
+        <button type="button" class="btn" onclick="kur()">✨ Odayı Oluştur ve Gir</button>
+        <button type="button" class="btn geri" onclick="ac('e1')">⬅ Geri Dön</button>
+    </div>
+    <div id="e3" class="gizli">
+        <h1>🔑 Odaya Katıl</h1>
+        <label>Hayvanını Seç</label>
+        <div class="hayvan-sec" id="girHayvanlar"></div>
+        <label>İsim Soyisim</label><input id="m1" placeholder="Örn: Zeynep Kaya">
+        <label>Oda Kodu</label><input id="m2" placeholder="6 haneli kod" maxlength="6">
+        <button type="button" class="btn" onclick="gir()">🎯 Yarışmaya Katıl</button>
+        <button type="button" class="btn geri" onclick="ac('e1')">⬅ Geri Dön</button>
+    </div>
+    <div id="e4" class="gizli">
+        <div id="kurulduKutusu" class="onay gizli">🎉 Odanız başarıyla kuruldu!</div>
+        <div id="katilimMesaj" class="katilim gizli"></div>
+        <div class="etiket" id="bBaslik">Oda</div>
+        <div class="liste" id="oListe"></div>
+        <div id="kPanel" class="gizli">
+            <div class="dosya">
+                <p style="margin-bottom:6px;font-weight:700;color:#5b469b">🧠 Konu Yaz veya 📄 Dosya Yükle</p>
+                <input id="konuGiris" placeholder="Örn: 8. Sınıf İnkılap / Uzay / Yeşilçam" style="font-size:13px;padding:10px">
+                <select id="soruAdet"><option value="3">3 Soru Üret</option><option value="5" selected>5 Soru Üret</option><option value="10">10 Soru Üret</option></select>
+                <button type="button" class="btn geri" onclick="konudanUret()">✨ Yazılan Konudan Soru Üret</button>
+                <hr style="border:none;border-top:1px dashed #a1c4fd;margin:8px 0">
+                <input type="file" id="dosyaSec" accept=".pdf,image/*" style="padding:8px;font-size:13px">
+                <button type="button" class="btn geri" onclick="dosyaYukle()">🤖 Dosyadan Soruları Oluştur</button>
+                <p id="yukleDurum" style="margin:6px 0 0;font-weight:700;color:#5b469b"></p>
+            </div>
+            <button type="button" class="btn" onclick="baslat()">🔥 Yarışmayı Başlat!</button>
+        </div>
+        <p id="mBekle" class="gizli">Kurucunun yarışmayı başlatması bekleniyor...</p>
+    </div>
+    <div id="e5" class="gizli">
+        <div class="lider-rozet" id="canliLider">👑 Lider: -</div><br>
+        <div class="kombo-alev gizli" id="komboRozet">🔥 2x Kombo Serisi!</div><br>
+        <div class="etiket" id="sNo">Soru 1</div><br>
+        <div class="sayac">⏱ <span id="kalanYazi">30</span> sn</div>
+        <div class="bar-d"><div class="bar-i" id="sureBar"></div></div>
+        <h3 id="sMetin" style="margin:10px 0"></h3>
+        <div class="joker-bar">
+            <button type="button" class="joker-btn" id="joker50" onclick="joker50Kullan()">✂️ %50 Şık Ele</button>
+            <button type="button" class="joker-btn" id="joker2x" onclick="joker2xKullan()">🔥 2x Puan</button>
+        </div>
+        <div id="siklar"></div>
+        <p id="durum" style="font-weight:700;margin-top:10px"></p>
+        <div id="bekleUyari" class="uyari gizli"></div>
+        <button type="button" class="btn gizli" id="btnSonraki" onclick="sonraki()">➡ Sonraki Soru</button>
+        <div class="tepki-bar">
+            <button type="button" class="tepki-btn" onclick="tepkiYolla('😂')">😂</button>
+            <button type="button" class="tepki-btn" onclick="tepkiYolla('😱')">😱</button>
+            <button type="button" class="tepki-btn" onclick="tepkiYolla('🔥')">🔥</button>
+            <button type="button" class="tepki-btn" onclick="tepkiYolla('👏')">👏</button>
+        </div>
+    </div>
+    <div id="e6" class="gizli">
+        <h1>👑 Şampiyonlar Podyumu 👑</h1>
+        <div id="sampiyonKutusu" class="sampiyon-sahne"></div>
+        <div id="podyum"></div>
+        <div id="odulRozetleri" class="liste" style="margin-top:10px"></div>
+        <div id="yanlisKarne" class="karne-kutu gizli"></div>
+        <button type="button" class="btn gizli" id="btnTekrar" onclick="tekrarOyna()">🔁 Aynı Odada Yeni Yarışma</button>
+        <button type="button" class="btn geri" onclick="cikisYap()">🚪 Ana Sayfaya Dön</button>
+        <div class="tepki-bar">
+            <button type="button" class="tepki-btn" onclick="tepkiYolla('😂')">😂</button>
+            <button type="button" class="tepki-btn" onclick="tepkiYolla('😱')">😱</button>
+            <button type="button" class="tepki-btn" onclick="tepkiYolla('🔥')">🔥</button>
+            <button type="button" class="tepki-btn" onclick="tepkiYolla('👏')">👏</button>
+        </div>
+    </div>
+    <div id="eLog" class="gizli">
+        <div class="log-ust-bar">
+            <button type="button" class="log-geri-btn" onclick="logPanelKapat()">⬅ Geri Dön</button>
+            <span class="etiket" style="margin:0">💬 Canlı Log & Sohbet</span>
+        </div>
+        <div class="log-akis" id="logAkis"></div>
+        <div class="log-yaz">
+            <input id="logMesajIn" placeholder="Mesajını yaz..." onkeydown="if(event.key==='Enter')mesajYolla()">
+            <button type="button" onclick="mesajYolla()">Gönder</button>
+        </div>
+    </div>
+</div>
+<script>
+const sesCtx = new (window.AudioContext || window.webkitAudioContext)();
+function sesCal(tur){
+    try{
+        if(sesCtx.state==='suspended') sesCtx.resume();
+        const o=sesCtx.createOscillator(), g=sesCtx.createGain();
+        o.connect(g); g.connect(sesCtx.destination);
+        const t=sesCtx.currentTime;
+        if(tur==='dogru'){o.type='triangle';o.frequency.setValueAtTime(523,t);o.frequency.setValueAtTime(659,t+.1);o.frequency.setValueAtTime(784,t+.2);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.01,t+.45);o.start(t);o.stop(t+.45)}
+        else if(tur==='yanlis'){o.type='sawtooth';o.frequency.setValueAtTime(180,t);o.frequency.linearRampToValueAtTime(110,t+.35);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.01,t+.4);o.start(t);o.stop(t+.4)}
+        else if(tur==='joker'){o.type='sine';o.frequency.setValueAtTime(440,t);o.frequency.exponentialRampToValueAtTime(880,t+.25);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.01,t+.3);o.start(t);o.stop(t+.3)}
+        else if(tur==='tik'){o.type='sine';o.frequency.setValueAtTime(900,t);g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.01,t+.08);o.start(t);o.stop(t+.08)}
+    }catch(e){}
+}
+const HAYVAN_3D = {
+    '🦊': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gFox" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffb703"/><stop offset="55%" stop-color="#fb8500"/><stop offset="100%" stop-color="#9b2226"/></radialGradient><radialGradient id="gW" cx="50%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#d8e2dc"/></radialGradient></defs><path d="M18 14 L46 42 L16 58 Z" fill="#d62828"/><path d="M102 14 L74 42 L104 58 Z" fill="#d62828"/><ellipse cx="60" cy="66" rx="44" ry="38" fill="url(#gFox)"/><path d="M16 66 Q36 98 60 104 Q48 72 16 66 Z" fill="url(#gW)"/><path d="M104 66 Q84 98 60 104 Q72 72 104 66 Z" fill="url(#gW)"/><ellipse cx="43" cy="58" rx="7" ry="9" fill="#1d1e2c"/><ellipse cx="77" cy="58" rx="7" ry="9" fill="#1d1e2c"/><circle cx="41" cy="55" r="2.8" fill="#fff"/><circle cx="75" cy="55" r="2.8" fill="#fff"/><ellipse cx="60" cy="84" rx="9" ry="6" fill="#1d1e2c"/></svg>`,
+    '🐼': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gPan" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#edf2f4"/><stop offset="100%" stop-color="#adb5bd"/></radialGradient></defs><circle cx="26" cy="28" r="18" fill="#11111b"/><circle cx="94" cy="28" r="18" fill="#11111b"/><ellipse cx="60" cy="66" rx="45" ry="40" fill="url(#gPan)"/><ellipse cx="41" cy="60" rx="13" ry="16" transform="rotate(-18 41 60)" fill="#11111b"/><ellipse cx="79" cy="60" rx="13" ry="16" transform="rotate(18 79 60)" fill="#11111b"/><circle cx="43" cy="58" r="5.5" fill="#fff"/><circle cx="77" cy="58" r="5.5" fill="#fff"/><circle cx="43" cy="58" r="3" fill="#111"/><circle cx="77" cy="58" r="3" fill="#111"/><ellipse cx="60" cy="79" rx="10" ry="6.5" fill="#11111b"/></svg>`,
+    '🦁': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gMane" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#451a03"/></radialGradient><radialGradient id="gLion" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#b45309"/></radialGradient></defs><circle cx="60" cy="60" r="52" fill="url(#gMane)"/><ellipse cx="60" cy="64" rx="35" ry="33" fill="url(#gLion)"/><ellipse cx="60" cy="77" rx="18" ry="14" fill="#fef3c7"/><circle cx="46" cy="57" r="5.5" fill="#1d1e2c"/><circle cx="74" cy="57" r="5.5" fill="#1d1e2c"/><polygon points="52,70 68,70 60,79" fill="#451a03"/></svg>`,
+    '🦄': `<svg viewBox="0 0 120 120" width="100%" height="100%"><polygon points="60,4 50,42 70,42" fill="#f59e0b"/><ellipse cx="60" cy="68" rx="40" ry="37" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="3"/><path d="M26 45 Q60 22 94 45" stroke="#ec4899" stroke-width="11" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="83" rx="22" ry="14" fill="#fbcfe8"/><circle cx="44" cy="65" r="6" fill="#4c1d95"/><circle cx="76" cy="65" r="6" fill="#4c1d95"/></svg>`,
+    '🐸': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gFrg" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="100%" stop-color="#065f46"/></radialGradient></defs><circle cx="36" cy="34" r="18" fill="url(#gFrg)"/><circle cx="84" cy="34" r="18" fill="url(#gFrg)"/><circle cx="36" cy="34" r="11" fill="#fff"/><circle cx="84" cy="34" r="11" fill="#fff"/><circle cx="36" cy="34" r="6" fill="#111"/><circle cx="84" cy="34" r="6" fill="#111"/><ellipse cx="60" cy="70" rx="46" ry="34" fill="url(#gFrg)"/><path d="M36 74 Q60 95 84 74" stroke="#064e3b" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`,
+    '🐨': `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs><radialGradient id="gKoa" cx="35%" cy="30%" r="75%"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#475569"/></radialGradient></defs><circle cx="22" cy="42" r="21" fill="url(#gKoa)"/><circle cx="98" cy="42" r="21" fill="url(#gKoa)"/><circle cx="22" cy="42" r="12" fill="#f8fafc"/><circle cx="98" cy="42" r="12" fill="#f8fafc"/><ellipse cx="60" cy="66" rx="41" ry="38" fill="url(#gKoa)"/><circle cx="44" cy="60" r="5.5" fill="#0f172a"/><circle cx="76" cy="60" r="5.5" fill="#0f172a"/><ellipse cx="60" cy="73" rx="11" ry="15" fill="#1e293b"/></svg>`
+};
+const KUPA_3D = `<svg viewBox="0 0 120 120" width="60" height="60"><path d="M28 22 H92 V54 C92 80 28 80 28 54 Z" fill="#eab308"/><path d="M28 28 H12 C12 48 28 52 28 52" fill="none" stroke="#eab308" stroke-width="7" stroke-linecap="round"/><path d="M92 28 H108 C108 48 92 52 92 52" fill="none" stroke="#eab308" stroke-width="7" stroke-linecap="round"/><rect x="52" y="72" width="16" height="22" fill="#eab308"/><rect x="34" y="92" width="52" height="14" rx="6" fill="#854d0e"/></svg>`;
+let oda="",odaAdi="",isim="",otoKod="",kurucu=false,seyirci=false,sonNo=0,kSure=30,sInt=null,bilinen=[],sonGorulenId=0,aktifEkran='e1',oncekiEkran='e4',balonZaman=null,secilenHayvan='🦊',takipBasladi=false,hak50=true,hak2x=true,aktif2x=false,aktifDogruCevap="",yanlisListesi=[],sonTepkiId=0;
+function emojiUcur(em){const el=document.createElement('div');el.className='ucan-emoji';el.innerText=em;el.style.right=(16+Math.random()*55)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),2200)}
+function tepkiYolla(em){emojiUcur(em);fetch('/tepki_gonder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,emoji:em})})}
+function jokerSifirla(){hak50=true;hak2x=true;aktif2x=false;yanlisListesi=[];const b1=document.getElementById('joker50'),b2=document.getElementById('joker2x'),kr=document.getElementById('komboRozet');if(b1)b1.disabled=false;if(b2){b2.disabled=false;b2.classList.remove('joker-aktif');b2.innerText="🔥 2x Puan"}if(kr)kr.classList.add('gizli')}
+function joker50Kullan(){if(!hak50)return;hak50=false;sesCal('joker');document.getElementById('joker50').disabled=true;const bs=Array.from(document.querySelectorAll('#siklar button'));bs.filter(b=>b.innerText!==aktifDogruCevap).slice(0,2).forEach(b=>{b.style.opacity='0.2';b.disabled=true});fetch('/joker_log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,joker:'%50 Şık Eleme'})})}
+function joker2xKullan(){if(!hak2x)return;hak2x=false;aktif2x=true;sesCal('joker');const b=document.getElementById('joker2x');b.disabled=true;b.classList.add('joker-aktif');b.innerText="🔥 2x AKTİF!";fetch('/joker_log',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,joker:'2x Çift Puan'})})}
+function hayvanKutusuDoldur(elId,v){secilenHayvan=v;document.getElementById(elId).innerHTML=Object.keys(HAYVAN_3D).map(k=>`<div class="hayvan ${k===v?'secili':''}" onclick="hayvanSec(this,'${k}')">${HAYVAN_3D[k]}</div>`).join('')}
+function hayvanSec(el,k){el.parentElement.querySelectorAll('.hayvan').forEach(x=>x.classList.remove('secili'));el.classList.add('secili');secilenHayvan=k}
+function hayvanliIsimHtml(t){const p=t.split(' '),h=p[0],ad=p.slice(1).join(' ');return HAYVAN_3D[h]?`<span style="display:inline-block;width:24px;height:24px;vertical-align:middle">${HAYVAN_3D[h]}</span> ${ad}`:t}
+function konfetiPatlat(){const r=['#ff0055','#ffcc00','#00e676','#00b0ff','#7c4dff','#ff6d00','#fff'],g=window.innerWidth,y=window.innerHeight;for(let i=0;i<150;i++){const p=document.createElement('div');p.className='konfeti-parca';p.style.backgroundColor=r[Math.floor(Math.random()*r.length)];p.style.left=(g/2)+'px';p.style.top=(y/2)+'px';p.style.transition='transform 1.8s cubic-bezier(.1,.8,.3,1),opacity 1.8s ease-out';document.body.appendChild(p);const yn=i%2===0?1:-1,m=Math.min(130,g*.28),hx=yn*(m+Math.random()*(g*.45)),hy=(Math.random()-.5)*y*.9;requestAnimationFrame(()=>{requestAnimationFrame(()=>{p.style.transform=`translate(${hx}px,${hy}px) rotate(${Math.random()*720}deg)`;p.style.opacity='0'})});setTimeout(()=>p.remove(),1900)}}
+function yanlisTitret(){if(navigator.vibrate)navigator.vibrate([500,150,500]);const k=document.getElementById('anaKutu');k.classList.remove('titreme');void k.offsetWidth;k.classList.add('titreme');setTimeout(()=>k.classList.remove('titreme'),600)}
+function ac(id){aktifEkran=id;['e1','e2','e3','e4','e5','e6','eLog'].forEach(x=>document.getElementById(x).classList.add('gizli'));document.getElementById(id).classList.remove('gizli');if(id==='e2'){hayvanKutusuDoldur('kurHayvanlar','🦊');otoKod=Math.floor(100000+Math.random()*900000).toString();document.getElementById('kodGoster').innerText=otoKod}else if(id==='e3'){hayvanKutusuDoldur('girHayvanlar','🐼')}}
+function logPanelAc(){if(aktifEkran!=='eLog')oncekiEkran=aktifEkran;document.getElementById('yeniNokta').classList.add('gizli');document.getElementById('canliBalon').classList.add('gizli');document.getElementById('btnLogAc').classList.add('gizli');ac('eLog');const a=document.getElementById('logAkis');a.scrollTop=a.scrollHeight}
+function logPanelKapat(){document.getElementById('btnLogAc').classList.remove('gizli');ac(oncekiEkran)}
+function ciz(l){document.getElementById('oListe').innerHTML=l.map(x=>`<div class="rozet">${hayvanliIsimHtml(x)}</div>`).join('')}
+function balonGoster(m){const b=document.getElementById('canliBalon');b.innerText=m;b.classList.remove('gizli');if(balonZaman)clearTimeout(balonZaman);balonZaman=setTimeout(()=>b.classList.add('gizli'),5000)}
+function logCiz(l){if(!l||l.length===0)return;const a=document.getElementById('logAkis');a.innerHTML=l.map(x=>`<div class="log-satir">${x.metin||x}</div>`).join('');a.scrollTop=a.scrollHeight;const s=l[l.length-1],sid=s.id||l.length;if(sid>sonGorulenId){if(sonGorulenId>0&&aktifEkran!=='eLog'){document.getElementById('yeniNokta').classList.remove('gizli');if(s.gonderen&&s.gonderen!==isim)balonGoster(s.kisa)}sonGorulenId=sid}}
+function oturumKaydet(){localStorage.setItem('cq_oturum',JSON.stringify({oda,odaAdi,isim,kurucu,seyirci}))}
+function cikisYap(){localStorage.removeItem('cq_oturum');location.reload()}
+async function tekrarOyna(){await fetch('/tekrar_oyna',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda})})}
+async function mesajYolla(){const inp=document.getElementById('logMesajIn'),m=inp.value.trim();if(!m)return;inp.value="";const a=document.getElementById('logAkis'),st=new Date().toTimeString().slice(0,8);a.innerHTML+=`<div class="log-satir">[${st}] 💬 ${isim}: ${m}</div>`;a.scrollTop=a.scrollHeight;await fetch('/mesaj_gonder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,metin:m})})}
+async function kur(){const i=document.getElementById('k1').value.trim(),o=document.getElementById('k2').value.trim();if(!i||!o)return alert("İsim ve oda adını doldur!");oda=otoKod;odaAdi=o;kurucu=true;seyirci=false;jokerSifirla();const r=await fetch('/oda_kur',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,oda_adi:odaAdi,isim:i,hayvan:secilenHayvan})});const v=await r.json();isim=v.tam_isim;bilinen=[isim];oturumKaydet();ac('e4');document.getElementById('btnLogAc').classList.remove('gizli');document.getElementById('bBaslik').innerText=`🏆 ${odaAdi} | Kod: ${oda}`;document.getElementById('kurulduKutusu').classList.remove('gizli');document.getElementById('kPanel').classList.remove('gizli');ciz([isim]);takip()}
+async function gir(){const i=document.getElementById('m1').value.trim(),k=document.getElementById('m2').value.trim();if(!i||!k)return alert("İsim ve oda kodunu gir!");const r=await fetch('/odaya_katil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:k,isim:i,hayvan:secilenHayvan})});const v=await r.json();if(!v.basari)return alert(v.mesaj);oda=k;odaAdi=v.oda_adi;isim=v.tam_isim;kurucu=false;seyirci=v.seyirci||false;jokerSifirla();bilinen=v.oyuncular;oturumKaydet();ac('e4');document.getElementById('btnLogAc').classList.remove('gizli');document.getElementById('bBaslik').innerText=`🏆 ${odaAdi} | Kod: ${oda}`;document.getElementById('mBekle').innerText=seyirci?"👀 Seyirci modundasın, canlı yayına bağlanılıyor...":"Kurucunun yarışmayı başlatması bekleniyor...";document.getElementById('mBekle').classList.remove('gizli');ciz(v.oyuncular);takip()}
+async function konudanUret(){const k=document.getElementById('konuGiris').value.trim();if(!k)return alert("Lütfen bir konu yaz!");const d=document.getElementById('yukleDurum');d.innerText="⏳ Yapay zeka soruları yazıyor...";const r=await fetch('/konudan_soru_uret',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,konu:k,sayi:document.getElementById('soruAdet').value})});const v=await r.json();d.innerText=v.basari?`✅ '${k}' konusunda ${v.sayi} soru hazır!`:`❌ ${v.mesaj}`}
+async function dosyaYukle(){const f=document.getElementById('dosyaSec').files[0];if(!f)return alert("Dosya seç!");const d=document.getElementById('yukleDurum');d.innerText="⏳ Sorular hazırlanıyor...";const fd=new FormData();fd.append('dosya',f);fd.append('oda_kodu',oda);fd.append('sayi',document.getElementById('soruAdet').value);const r=await fetch('/dosyadan_soru_uret',{method:'POST',body:fd});const v=await r.json();d.innerText=v.basari?`✅ ${v.sayi} adet soru oluşturuldu!`:`❌ ${v.mesaj}`}
+async function baslat(){const r=await fetch('/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda})});const v=await r.json();if(v.basari)soruAc(v.soru,v.no,v.toplam,30)}
+function sayacBaslat(kalan){if(sInt)clearInterval(sInt);kSure=kalan;document.getElementById('kalanYazi').innerText=kSure;document.getElementById('sureBar').style.width=((kSure/30)*100)+"%";sInt=setInterval(()=>{kSure--;document.getElementById('kalanYazi').innerText=Math.max(kSure,0);document.getElementById('sureBar').style.width=((Math.max(kSure,0)/30)*100)+"%";if(kSure>0&&kSure<=5)sesCal('tik');if(kSure<=0){clearInterval(sInt);document.querySelectorAll('#siklar button').forEach(x=>x.disabled=true);if(!document.getElementById('durum').innerText){document.getElementById('durum').innerText="⏰ 30 Saniye Doldu!";sesCal('yanlis');yanlisTitret()}}},1000)}
+function soruAc(soru,no,toplam,kalan){if(sonNo===no)return;sonNo=no;oncekiEkran='e5';aktif2x=false;aktifDogruCevap=soru.dogru;if(hak2x){const b=document.getElementById('joker2x');b.classList.remove('joker-aktif');b.innerText="🔥 2x Puan"}if(aktifEkran!=='eLog')ac('e5');document.getElementById('sNo').innerText=`Soru ${no} / ${toplam}`;document.getElementById('sMetin').innerText=soru.metin;document.getElementById('durum').innerText="";document.getElementById('bekleUyari').classList.add('gizli');sayacBaslat(kalan||30);const al=document.getElementById('siklar');al.innerHTML="";soru.secenekler.forEach(s=>{const b=document.createElement('button');b.className="btn";b.innerText=s;b.onclick=async()=>{document.querySelectorAll('#siklar button').forEach(x=>x.disabled=true);const r=await fetch('/cevapla',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,cevap:s,cift_puan:aktif2x})});const d=await r.json();document.getElementById('durum').innerText=d.mesaj;const kr=document.getElementById('komboRozet');if(d.seri>=2){kr.innerText=`🔥 ${d.seri}x Kombo Serisi!`;kr.classList.remove('gizli')}else kr.classList.add('gizli');if(d.dogru){sesCal('dogru');konfetiPatlat()}else{sesCal('yanlis');yanlisTitret();yanlisListesi.push({soru:soru.metin,dogru:soru.dogru})}};al.appendChild(b)});if(kurucu)document.getElementById('btnSonraki').classList.remove('gizli');if(seyirci){document.querySelectorAll('#siklar button,.joker-btn').forEach(x=>x.disabled=true);document.getElementById('durum').innerText="👀 Seyirci Modu: Oyuncuları izliyorsun, aşağıdan tepki gönderebilirsin!"}}
+async function sonraki(){const u=document.getElementById('bekleUyari');u.classList.add('gizli');const r=await fetch('/sonraki',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda})});const d=await r.json();if(!d.basari){u.innerText=d.mesaj;u.classList.remove('gizli')}}
+async function soruSil(idx){const r=await fetch('/soru_sil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,index:idx})});const d=await r.json();if(!d.basari)alert(d.mesaj)}
+function takip(){if(takipBasladi)return;takipBasladi=true;setInterval(async()=>{const r=await fetch('/oda_durum/'+oda+'?isim='+encodeURIComponent(isim)+'&t='+Date.now());const v=await r.json();if(!v.basari)return;if(v.kurucu===isim&&!kurucu){kurucu=true;oturumKaydet();if(aktifEkran==='e4'){document.getElementById('mBekle').classList.add('gizli');document.getElementById('kPanel').classList.remove('gizli')}if(aktifEkran==='e5')document.getElementById('btnSonraki').classList.remove('gizli')}logCiz(v.loglar);if(v.tepkiler)v.tepkiler.forEach(t=>{if(t.id>sonTepkiId){if(sonTepkiId>0)emojiUcur(t.emoji);sonTepkiId=t.id}});if(v.siralama&&v.siralama.length>0)document.getElementById('canliLider').innerHTML=`👑 Lider: ${hayvanliIsimHtml(v.siralama[0][0])} (${v.siralama[0][1]} P)`;if(v.durum==='bekleme'){if(sonNo===999||aktifEkran==='e6'){sonNo=0;oncekiEkran='e4';jokerSifirla();document.getElementById('yanlisKarne').classList.add('gizli');const rd=document.getElementById('odulRozetleri');if(rd)rd.innerHTML='';ac('e4');document.getElementById('bBaslik').innerText=`🏆 ${v.oda_adi} | Kod: ${oda}`;if(kurucu)document.getElementById('kPanel').classList.remove('gizli');else document.getElementById('mBekle').classList.remove('gizli')}if(kurucu&&v.soru_listesi){let oBtn=document.getElementById('btnOnizle'),oAl=document.getElementById('onizlemeAlani');if(!oBtn){oBtn=document.createElement('button');oBtn.type='button';oBtn.id='btnOnizle';oBtn.className='btn geri';oBtn.onclick=()=>document.getElementById('onizlemeAlani').classList.toggle('gizli');oAl=document.createElement('div');oAl.id='onizlemeAlani';oAl.className='karne-kutu gizli';oAl.style.cssText='background:#f8f9fa;border-color:#a1c4fd;max-height:200px;overflow-y:auto';const bBtn=document.querySelector('#kPanel button[onclick="baslat()"]');bBtn.before(oBtn);bBtn.before(oAl)}oBtn.innerText=`👁️ Soruları Önizle / Düzenle (${v.soru_listesi.length})`;oAl.innerHTML=v.soru_listesi.map((s,i)=>`<div class="karne-madde" style="border-left-color:#8ec5fc;display:flex;justify-content:space-between;align-items:center"><div><b>${i+1}.</b> ${s.metin}<br><small style="color:#2b8a3e">✔ ${s.dogru}</small></div><button type="button" onclick="soruSil(${i})" style="background:#ff6b6b;color:#fff;border:none;border-radius:50%;width:24px;height:24px;cursor:pointer;font-weight:bold">✕</button></div>`).join('')}if(kurucu&&v.oyuncular.length>bilinen.length){const yeni=v.oyuncular.filter(x=>!bilinen.includes(x));const km=document.getElementById('katilimMesaj');km.innerText=`🐾 ${yeni.join(', ')} odaya katıldı!`;km.classList.remove('gizli')}bilinen=v.oyuncular;ciz(v.oyuncular)}else if(v.durum==='oyun'&&v.soru)soruAc(v.soru,v.no,v.toplam,v.kalan);else if(v.durum==='bitti'&&sonNo!==999){sonNo=999;clearInterval(sInt);oncekiEkran='e6';document.getElementById('btnLogAc').classList.remove('gizli');if(kurucu)document.getElementById('btnTekrar').classList.remove('gizli');ac('e6');const birinci=v.siralama[0],hEmoji=birinci[0].split(' ')[0],hResim=HAYVAN_3D[hEmoji]||HAYVAN_3D['🦊'];document.getElementById('sampiyonKutusu').innerHTML=`<div class="sampiyon-figur"><div style="width:88px;height:88px">${hResim}</div>${KUPA_3D}</div><div class="sampiyon-ad">ŞAMPİYON: ${birinci[0]} (${birinci[1]} Puan)</div>`;document.getElementById('podyum').innerHTML=v.siralama.map((k,i)=>`<div class="satir"><span>${['🥇','🥈','🥉'][i]||'🏅'} ${hayvanliIsimHtml(k[0])}</span><span>${k[1]} Puan</span></div>`).join('');let rDiv=document.getElementById('odulRozetleri');if(!rDiv){rDiv=document.createElement('div');rDiv.id='odulRozetleri';rDiv.className='liste';rDiv.style.marginTop='10px';document.getElementById('podyum').after(rDiv)}rDiv.innerHTML=(v.unvanlar||[]).map(u=>`<div class="lider-rozet" style="margin:3px">${u}</div>`).join('');const kDiv=document.getElementById('yanlisKarne');if(yanlisListesi.length>0){kDiv.innerHTML=`<div class="karne-baslik">📚 Yanlış Bildiğin Soruların Doğruları</div>`+yanlisListesi.map(y=>`<div class="karne-madde"><b>Soru:</b> ${y.soru}<br><span style="color:#2b8a3e"><b>Doğrusu:</b> ${y.dogru}</span></div>`).join('');kDiv.classList.remove('gizli')}sesCal('dogru');konfetiPatlat()}},900)}
+window.onload=async()=>{const kayit=localStorage.getItem('cq_oturum');if(kayit){const d=JSON.parse(kayit);const r=await fetch('/oda_durum/'+d.oda+'?isim='+encodeURIComponent(d.isim));const v=await r.json();if(v.basari){oda=d.oda;odaAdi=d.odaAdi;isim=d.isim;kurucu=d.kurucu;seyirci=d.seyirci||false;bilinen=v.oyuncular;document.getElementById('btnLogAc').classList.remove('gizli');document.getElementById('bBaslik').innerText=`🏆 ${odaAdi} | Kod: ${oda}`;if(kurucu)document.getElementById('kPanel').classList.remove('gizli');else document.getElementById('mBekle').classList.remove('gizli');ac('e4');ciz(v.oyuncular);takip()}else localStorage.removeItem('cq_oturum')}};
+</script>
+</body>
+</html>
+
