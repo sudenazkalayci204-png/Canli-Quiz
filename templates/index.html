@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta name="google-site-verification" content="R7DCz5ayWzVFCJL8UAPMEci9tiBhsiq-J2B2-em-sNQ" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="Google_Kodunu_Buraya_Tekrar_Koyabilirsin" />
 <title>Canlı Quiz</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -23,6 +23,8 @@ h1{font-size:22px;color:#5b469b;margin-bottom:8px}
 p{color:#6c689c;font-size:14px;margin-bottom:12px}
 label{display:block;text-align:left;font-size:13px;font-weight:700;color:#5b469b;margin:0 0 4px 12px}
 input,select{width:100%;padding:12px 15px;font-size:15px;border-radius:50px;border:2px solid #a1c4fd;background:#fff;color:#3a356e;font-weight:600;outline:none;text-align:center;margin-bottom:10px}
+input[type="file"]{border-radius:50px!important;background:#fff!important;padding:8px 12px!important;cursor:pointer}
+input[type="file"]::file-selector-button{border:none;border-radius:50px;padding:8px 16px;margin-right:10px;background:linear-gradient(90deg,#a18cd1,#8ec5fc);color:#fff;font-weight:700;cursor:pointer}
 .hayvan-sec{display:flex;justify-content:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .hayvan{width:54px;height:54px;padding:6px;border-radius:50%;background:#fff;border:2.5px solid #e0c3fc;cursor:pointer;transition:.25s;display:flex;align-items:center;justify-content:center}
 .hayvan.secili{border-color:#9b72cf;background:#f3e8ff;transform:scale(1.18);box-shadow:0 0 16px rgba(155,114,207,.7)}
@@ -41,7 +43,7 @@ input,select{width:100%;padding:12px 15px;font-size:15px;border-radius:50px;bord
 .onay{background:linear-gradient(90deg,#d4fc79,#96e6a1);color:#1e4620;padding:10px;border-radius:50px;font-weight:700;font-size:13px;margin-bottom:8px}
 .katilim{background:linear-gradient(90deg,#a1c4fd,#c2e9fb);color:#1d3557;padding:10px;border-radius:50px;font-weight:700;font-size:13px;margin-bottom:10px;border:2px solid #fff;box-shadow:0 0 18px rgba(161,196,253,.9)}
 .uyari{background:#ffe3e3;color:#c92a2a;border:2px solid #ffa8a8;padding:10px;border-radius:50px;font-weight:700;font-size:13px;margin-top:8px}
-.dosya{background:rgba(255,255,255,.75);border:2px dashed #8ec5fc;border-radius:22px;padding:12px;margin-bottom:10px}
+.dosya{background:rgba(255,255,255,.75);border:2px dashed #8ec5fc;border-radius:50px;padding:18px;margin-bottom:10px}
 .btn{display:block;width:100%;padding:14px;margin:10px 0;font-size:16px;font-weight:700;border:none;border-radius:50px;cursor:pointer;color:#fff;background:linear-gradient(90deg,#a18cd1,#8ec5fc,#fbc2eb,#a18cd1);background-size:300% 100%;box-shadow:0 0 18px rgba(161,140,209,.8),0 0 35px rgba(142,197,252,.7);transition:all .35s ease}
 .btn:hover{background-position:100% 0;transform:translateY(-4px);box-shadow:0 0 28px rgba(251,194,235,1),0 0 45px rgba(142,197,252,.95)}
 .btn:disabled{opacity:.6;transform:none;box-shadow:none}
@@ -82,8 +84,8 @@ input,select{width:100%;padding:12px 15px;font-size:15px;border-radius:50px;bord
         <h1>🚀 Yeni Oda Kur</h1>
         <label>Hayvanını Seç</label>
         <div class="hayvan-sec" id="kurHayvanlar"></div>
-        <label>İsim Soyisim</label><input id="k1" placeholder="Örn: Sude Yılmaz">
-        <label>Odanın adını ne yapmak istersin?</label><input id="k2" placeholder="Örn: Büyük Final">
+        <label>Hangi isimle giriş yapmak istiyorsunuz?</label><input id="k1">
+        <label>Odanın adını ne yapmak istersin?</label><input id="k2">
         <div class="kod">🔒 Otomatik Oda Kodun<span id="kodGoster">------</span></div>
         <button type="button" class="btn" onclick="kur()">✨ Odayı Oluştur ve Gir</button>
         <button type="button" class="btn geri" onclick="ac('e1')">⬅ Geri Dön</button>
@@ -92,7 +94,7 @@ input,select{width:100%;padding:12px 15px;font-size:15px;border-radius:50px;bord
         <h1>🔑 Odaya Katıl</h1>
         <label>Hayvanını Seç</label>
         <div class="hayvan-sec" id="girHayvanlar"></div>
-        <label>İsim Soyisim</label><input id="m1" placeholder="Örn: Zeynep Kaya">
+        <label>Hangi isimle giriş yapmak istiyorsunuz?</label><input id="m1">
         <label>Oda Kodu</label><input id="m2" placeholder="6 haneli kod" maxlength="6">
         <button type="button" class="btn" onclick="gir()">🎯 Yarışmaya Katıl</button>
         <button type="button" class="btn geri" onclick="ac('e1')">⬅ Geri Dön</button>
@@ -105,11 +107,11 @@ input,select{width:100%;padding:12px 15px;font-size:15px;border-radius:50px;bord
         <div id="kPanel" class="gizli">
             <div class="dosya">
                 <p style="margin-bottom:6px;font-weight:700;color:#5b469b">🧠 Konu Yaz veya 📄 Dosya Yükle</p>
-                <input id="konuGiris" placeholder="Örn: 8. Sınıf İnkılap / Uzay / Yeşilçam" style="font-size:13px;padding:10px">
+                <input id="konuGiris" placeholder="Konu yazınız..." style="font-size:13px;padding:10px">
                 <select id="soruAdet"><option value="3">3 Soru Üret</option><option value="5" selected>5 Soru Üret</option><option value="10">10 Soru Üret</option></select>
                 <button type="button" class="btn geri" onclick="konudanUret()">✨ Yazılan Konudan Soru Üret</button>
                 <hr style="border:none;border-top:1px dashed #a1c4fd;margin:8px 0">
-                <input type="file" id="dosyaSec" accept=".pdf,image/*" style="padding:8px;font-size:13px">
+                <input type="file" id="dosyaSec" accept=".pdf,image/*">
                 <button type="button" class="btn geri" onclick="dosyaYukle()">🤖 Dosyadan Soruları Oluştur</button>
                 <p id="yukleDurum" style="margin:6px 0 0;font-weight:700;color:#5b469b"></p>
             </div>
@@ -143,7 +145,6 @@ input,select{width:100%;padding:12px 15px;font-size:15px;border-radius:50px;bord
         <h1>👑 Şampiyonlar Podyumu 👑</h1>
         <div id="sampiyonKutusu" class="sampiyon-sahne"></div>
         <div id="podyum"></div>
-        <div id="odulRozetleri" class="liste" style="margin-top:10px"></div>
         <div id="yanlisKarne" class="karne-kutu gizli"></div>
         <button type="button" class="btn gizli" id="btnTekrar" onclick="tekrarOyna()">🔁 Aynı Odada Yeni Yarışma</button>
         <button type="button" class="btn geri" onclick="cikisYap()">🚪 Ana Sayfaya Dön</button>
@@ -201,17 +202,6 @@ function hayvanliIsimHtml(t){const p=t.split(' '),h=p[0],ad=p.slice(1).join(' ')
 function konfetiPatlat(){const r=['#ff0055','#ffcc00','#00e676','#00b0ff','#7c4dff','#ff6d00','#fff'],g=window.innerWidth,y=window.innerHeight;for(let i=0;i<150;i++){const p=document.createElement('div');p.className='konfeti-parca';p.style.backgroundColor=r[Math.floor(Math.random()*r.length)];p.style.left=(g/2)+'px';p.style.top=(y/2)+'px';p.style.transition='transform 1.8s cubic-bezier(.1,.8,.3,1),opacity 1.8s ease-out';document.body.appendChild(p);const yn=i%2===0?1:-1,m=Math.min(130,g*.28),hx=yn*(m+Math.random()*(g*.45)),hy=(Math.random()-.5)*y*.9;requestAnimationFrame(()=>{requestAnimationFrame(()=>{p.style.transform=`translate(${hx}px,${hy}px) rotate(${Math.random()*720}deg)`;p.style.opacity='0'})});setTimeout(()=>p.remove(),1900)}}
 function yanlisTitret(){if(navigator.vibrate)navigator.vibrate([500,150,500]);const k=document.getElementById('anaKutu');k.classList.remove('titreme');void k.offsetWidth;k.classList.add('titreme');setTimeout(()=>k.classList.remove('titreme'),600)}
 function ac(id){aktifEkran=id;['e1','e2','e3','e4','e5','e6','eLog'].forEach(x=>document.getElementById(x).classList.add('gizli'));document.getElementById(id).classList.remove('gizli');if(id==='e2'){hayvanKutusuDoldur('kurHayvanlar','🦊');otoKod=Math.floor(100000+Math.random()*900000).toString();document.getElementById('kodGoster').innerText=otoKod}else if(id==='e3'){hayvanKutusuDoldur('girHayvanlar','🐼')}}
-function logPanelAc(){if(aktifEkran!=='eLog')oncekiEkran=aktifEkran;document.getElementById('yeniNokta').classList.add('gizli');document.getElementById('canliBalon').classList.add('gizli');document.getElementById('btnLogAc').classList.add('gizli');ac('eLog');const a=document.getElementById('logAkis');a.scrollTop=a.scrollHeight}
-function logPanelKapat(){document.getElementById('btnLogAc').classList.remove('gizli');ac(oncekiEkran)}
-function ciz(l){document.getElementById('oListe').innerHTML=l.map(x=>`<div class="rozet">${hayvanliIsimHtml(x)}</div>`).join('')}
-function balonGoster(m){const b=document.getElementById('canliBalon');b.innerText=m;b.classList.remove('gizli');if(balonZaman)clearTimeout(balonZaman);balonZaman=setTimeout(()=>b.classList.add('gizli'),5000)}
-function logCiz(l){if(!l||l.length===0)return;const a=document.getElementById('logAkis');a.innerHTML=l.map(x=>`<div class="log-satir">${x.metin||x}</div>`).join('');a.scrollTop=a.scrollHeight;const s=l[l.length-1],sid=s.id||l.length;if(sid>sonGorulenId){if(sonGorulenId>0&&aktifEkran!=='eLog'){document.getElementById('yeniNokta').classList.remove('gizli');if(s.gonderen&&s.gonderen!==isim)balonGoster(s.kisa)}sonGorulenId=sid}}
-function oturumKaydet(){localStorage.setItem('cq_oturum',JSON.stringify({oda,odaAdi,isim,kurucu,seyirci}))}
-function cikisYap(){localStorage.removeItem('cq_oturum');location.reload()}
-async function tekrarOyna(){await fetch('/tekrar_oyna',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda})})}
-async function mesajYolla(){const inp=document.getElementById('logMesajIn'),m=inp.value.trim();if(!m)return;inp.value="";const a=document.getElementById('logAkis'),st=new Date().toTimeString().slice(0,8);a.innerHTML+=`<div class="log-satir">[${st}] 💬 ${isim}: ${m}</div>`;a.scrollTop=a.scrollHeight;await fetch('/mesaj_gonder',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,isim:isim,metin:m})})}
-async function kur(){const i=document.getElementById('k1').value.trim(),o=document.getElementById('k2').value.trim();if(!i||!o)return alert("İsim ve oda adını doldur!");oda=otoKod;odaAdi=o;kurucu=true;seyirci=false;jokerSifirla();const r=await fetch('/oda_kur',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,oda_adi:odaAdi,isim:i,hayvan:secilenHayvan})});const v=await r.json();isim=v.tam_isim;bilinen=[isim];oturumKaydet();ac('e4');document.getElementById('btnLogAc').classList.remove('gizli');document.getElementById('bBaslik').innerText=`🏆 ${odaAdi} | Kod: ${oda}`;document.getElementById('kurulduKutusu').classList.remove('gizli');document.getElementById('kPanel').classList.remove('gizli');ciz([isim]);takip()}
-async function gir(){const i=document.getElementById('m1').value.trim(),k=document.getElementById('m2').value.trim();if(!i||!k)return alert("İsim ve oda kodunu gir!");const r=await fetch('/odaya_katil',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:k,isim:i,hayvan:secilenHayvan})});const v=await r.json();if(!v.basari)return alert(v.mesaj);oda=k;odaAdi=v.oda_adi;isim=v.tam_isim;kurucu=false;seyirci=v.seyirci||false;jokerSifirla();bilinen=v.oyuncular;oturumKaydet();ac('e4');document.getElementById('btnLogAc').classList.remove('gizli');document.getElementById('bBaslik').innerText=`🏆 ${odaAdi} | Kod: ${oda}`;document.getElementById('mBekle').innerText=seyirci?"👀 Seyirci modundasın, canlı yayına bağlanılıyor...":"Kurucunun yarışmayı başlatması bekleniyor...";document.getElementById('mBekle').classList.remove('gizli');ciz(v.oyuncular);takip()}
 async function konudanUret(){const k=document.getElementById('konuGiris').value.trim();if(!k)return alert("Lütfen bir konu yaz!");const d=document.getElementById('yukleDurum');d.innerText="⏳ Yapay zeka soruları yazıyor...";const r=await fetch('/konudan_soru_uret',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda,konu:k,sayi:document.getElementById('soruAdet').value})});const v=await r.json();d.innerText=v.basari?`✅ '${k}' konusunda ${v.sayi} soru hazır!`:`❌ ${v.mesaj}`}
 async function dosyaYukle(){const f=document.getElementById('dosyaSec').files[0];if(!f)return alert("Dosya seç!");const d=document.getElementById('yukleDurum');d.innerText="⏳ Sorular hazırlanıyor...";const fd=new FormData();fd.append('dosya',f);fd.append('oda_kodu',oda);fd.append('sayi',document.getElementById('soruAdet').value);const r=await fetch('/dosyadan_soru_uret',{method:'POST',body:fd});const v=await r.json();d.innerText=v.basari?`✅ ${v.sayi} adet soru oluşturuldu!`:`❌ ${v.mesaj}`}
 async function baslat(){const r=await fetch('/baslat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({oda_kodu:oda})});const v=await r.json();if(v.basari)soruAc(v.soru,v.no,v.toplam,30)}
@@ -224,4 +214,3 @@ window.onload=async()=>{const kayit=localStorage.getItem('cq_oturum');if(kayit){
 </script>
 </body>
 </html>
-
